@@ -67,8 +67,18 @@ class App(tk.Tk):
         style.map("Accent.TButton", background=[("active", ACCENT)])
         style.configure("TEntry", fieldbackground="#334155", foreground=TEXT,
                         insertcolor=TEXT, padding=6, borderwidth=0)
-        style.configure("TCombobox", fieldbackground="#334155", foreground=TEXT,
-                        padding=6, borderwidth=0)
+        style.configure("TCombobox", fieldbackground="#334155", background="#334155",
+                        foreground=TEXT, arrowcolor=TEXT, padding=6, borderwidth=0)
+        style.map("TCombobox",
+                  fieldbackground=[("readonly", "#334155")],
+                  background=[("readonly", "#334155")],
+                  foreground=[("readonly", TEXT)],
+                  selectbackground=[("readonly", "#334155")],
+                  selectforeground=[("readonly", TEXT)])
+        self.option_add("*TCombobox*Listbox.background", "#1e293b")
+        self.option_add("*TCombobox*Listbox.foreground", TEXT)
+        self.option_add("*TCombobox*Listbox.selectBackground", ACCENT)
+        self.option_add("*TCombobox*Listbox.selectForeground", "#0f172a")
 
         header = tk.Frame(self, bg=BG)
         header.pack(fill="x", padx=24, pady=(20, 4))
@@ -115,7 +125,7 @@ class App(tk.Tk):
 
     def refresh(self, _=None):
         q = self.search.get().lower()
-        names = [n for n in self.funcs if q in n.lower()]
+        names = [n.replace("_", " ") for n in self.funcs if q in n.lower() or q in n.lower().replace("_", " ")]
         self.combo["values"] = names
         if names:
             self.combo.current(0)
@@ -125,7 +135,7 @@ class App(tk.Tk):
         for w in self.form.winfo_children():
             w.destroy()
         self.entries = []
-        self.current = self.funcs.get(self.combo.get())
+        self.current = self.funcs.get(self.combo.get().replace(" ", "_"))
         if not self.current:
             return
         self.doc.config(text=(inspect.getdoc(self.current) or "").split("\n")[0])
