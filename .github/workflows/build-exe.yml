@@ -14,8 +14,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install civilkit muroorkit pyinstaller
-      - run: pyinstaller --onefile --windowed --name CivilKit civilkit_app.py
-      - run: pyinstaller --onefile --windowed --name MuroorKit muroorkit_app.py
+      - run: pyinstaller --onefile --windowed --name CivilKit --collect-all civilkit civilkit_app.py
+      - run: pyinstaller --onefile --windowed --name MuroorKit --collect-all muroorkit muroorkit_app.py
       - uses: actions/upload-artifact@v4
         with:
           name: FahadKit-windows
