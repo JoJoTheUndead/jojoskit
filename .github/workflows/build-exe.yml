@@ -14,13 +14,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install civilkit muroorkit pyinstaller
-      - run: pyinstaller --onefile --windowed --name FahadKit app.py
+      - run: pyinstaller --onefile --windowed --name CivilKit civilkit_app.py
+      - run: pyinstaller --onefile --windowed --name MuroorKit muroorkit_app.py
       - uses: actions/upload-artifact@v4
         with:
           name: FahadKit-windows
-          path: dist/FahadKit.exe
+          path: |
+            dist/CivilKit.exe
+            dist/MuroorKit.exe
       - name: Attach to release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/FahadKit.exe
+          files: |
+            dist/CivilKit.exe
+            dist/MuroorKit.exe
